@@ -65,7 +65,6 @@ C:\Users\pride\Downloads\DiscoverTheBahamas\DiscoverTheBahamas\obj\Debug\net10.0
 C:\Users\pride\Downloads\DiscoverTheBahamas\DiscoverTheBahamas\obj\Debug\net10.0\scopedcss\bundle\DiscoverTheBahamas.styles.css
 C:\Users\pride\Downloads\DiscoverTheBahamas\DiscoverTheBahamas\obj\Debug\net10.0\compressed\hl6yaq7ea2-{0}-rjdcloqhyr-rjdcloqhyr.gz
 C:\Users\pride\Downloads\DiscoverTheBahamas\DiscoverTheBahamas\obj\Debug\net10.0\compressed\bj3xvloq2o-{0}-gtp96n07p9-gtp96n07p9.gz
-C:\Users\pride\Downloads\DiscoverTheBahamas\DiscoverTheBahamas\obj\Debug\net10.0\compressed\vnbxs0q8vw-{0}-6x4ykdu8lj-6x4ykdu8lj.gz
 C:\Users\pride\Downloads\DiscoverTheBahamas\DiscoverTheBahamas\obj\Debug\net10.0\compressed\k28fu7vgtk-{0}-j1ysqm8v3j-j1ysqm8v3j.gz
 C:\Users\pride\Downloads\DiscoverTheBahamas\DiscoverTheBahamas\obj\Debug\net10.0\compressed\9s9im09bkk-{0}-bdehlkyo67-bdehlkyo67.gz
 C:\Users\pride\Downloads\DiscoverTheBahamas\DiscoverTheBahamas\obj\Debug\net10.0\compressed\cwgs4mbbch-{0}-s4lgjzma9z-s4lgjzma9z.gz
@@ -82,3 +81,4 @@ C:\Users\pride\Downloads\DiscoverTheBahamas\DiscoverTheBahamas\obj\Debug\net10.0
 C:\Users\pride\Downloads\DiscoverTheBahamas\DiscoverTheBahamas\obj\Debug\net10.0\DiscoverTheBahamas.genruntimeconfig.cache
 C:\Users\pride\Downloads\DiscoverTheBahamas\DiscoverTheBahamas\obj\Debug\net10.0\ref\DiscoverTheBahamas.dll
 C:\Users\pride\Downloads\DiscoverTheBahamas\DiscoverTheBahamas\obj\Debug\net10.0\Discover.01DA7FE4.Up2Date
+C:\Users\pride\Downloads\DiscoverTheBahamas\DiscoverTheBahamas\obj\Debug\net10.0\compressed\vnbxs0q8vw-{0}-rg11jkqo9i-rg11jkqo9i.gz
