@@ -1,0 +1,42 @@
+@page "/contact"
+
+<PageTitle>Contact Us | Discover The Bahamas</PageTitle>
+
+<section class="page-section">
+    <div class="container contact-container">
+        <h1>Contact us</h1>
+        <p>Send us a message about your trip to The Bahamas.</p>
+        @if (submitted)
+        {
+            <p class="selection-note" role="status">Thanks, @firstName. Your message has been received.</p>
+        }
+        <form @onsubmit="SubmitForm" @onsubmit:preventDefault="true">
+            <label for="first-name">First name</label>
+            <input id="first-name" @bind="firstName" required />
+
+            <label for="last-name">Last name</label>
+            <input id="last-name" @bind="lastName" required />
+
+            <label for="email">Email</label>
+            <input id="email" type="email" @bind="email" required />
+
+            <label for="message">Message</label>
+            <textarea id="message" @bind="message" rows="5" required></textarea>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</section>
+
+@code {
+    private string firstName = string.Empty;
+    private string lastName = string.Empty;
+    private string email = string.Empty;
+    private string message = string.Empty;
+    private bool submitted;
+
+    private void SubmitForm()
+    {
+        submitted = true;
+    }
+}

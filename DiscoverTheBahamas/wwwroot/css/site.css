@@ -1,0 +1,238 @@
+:root {
+    --ocean: #063b4a;
+    --teal: #167c80;
+    --sand: #f7f4ed;
+    --sun: #f6c95d;
+    --ink: #173a42;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font-family: Arial, sans-serif; }
+a { color: inherit; }
+button, input, textarea { font: inherit; }
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 18px max(24px, calc((100% - 1100px) / 2));
+    color: white;
+    background: var(--ocean);
+}
+.brand { font-size: 19px; font-weight: bold; text-decoration: none; }
+.main-nav { display: flex; flex-wrap: wrap; gap: 20px; }
+.main-nav a { color: white; text-decoration: none; }
+.main-nav a:hover { color: var(--sun); }
+
+.button, button {
+    display: inline-block;
+    padding: 12px 18px;
+    color: var(--ocean);
+    background: var(--sun);
+    border: 0;
+    border-radius: 4px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .2s ease;
+}
+button:hover, .button:hover { transform: scale(1.05); }
+
+.page-section { min-height: 65vh; padding: 48px 24px 64px; background: var(--sand); }
+.container { width: min(1050px, 100%); margin: 0 auto; }
+.page-section h1 { margin: 0 0 12px; color: var(--ocean); font-size: clamp(32px, 5vw, 46px); }
+.page-section > .container > p { margin: 0 0 28px; }
+.selection-note { margin: 20px 0; padding: 14px; background: #dcefeb; }
+.site-footer { padding: 18px 24px; color: white; text-align: center; background: var(--ocean); }
+.site-footer p { margin: 0; }
+.site-footer a { color: white; }
+
+.hero {
+    background: linear-gradient(rgba(4, 38, 49, .25), rgba(4, 38, 49, .25)),
+        url("https://tempo.cdn.tambourine.com/windsong/media/70-bmot-nassau-horizontal-resized-679bac7029586.jpg");
+    background-size: cover;
+    background-position: center;
+    min-height: 28.125em;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 50px max(24px, calc((100% - 1100px) / 2));
+    color: white;
+    text-align: center;
+}
+.hero-content { max-width: 650px; }
+.hero h1 { margin: 0 0 16px; font-size: 40px; font-weight: bolder; }
+.hero p { margin: 0 0 24px; font-size: 20px; line-height: 1.5; }
+
+.island-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 28px;
+}
+.island-card { overflow: hidden; background: white; border-radius: 6px; box-shadow: 0 3px 12px rgba(0, 0, 0, .1); transition: transform .2s ease; }
+.island-card:hover { transform: scale(1.10); }
+.island-card img { width: 100%; height: 210px; display: block; object-fit: cover; background: #cce9e7; }
+.island-card-body { padding: 18px; }
+.island-card h3 { margin: 0 0 8px; color: var(--ocean); }
+.island-card p { min-height: 48px; line-height: 1.5; }
+
+.culture-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 28px;
+}
+.culture-list article { padding: 22px; background: white; border-left: 4px solid var(--teal); }
+.culture-list h2 { margin: 0 0 8px; color: var(--ocean); }
+.culture-list p { margin: 0; line-height: 1.6; }
+
+.contact-container { max-width: 650px; }
+.contact-container form { display: grid; gap: 10px; }
+.contact-container label { margin-top: 8px; font-weight: bold; }
+.contact-container input, .contact-container textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #aebfbd;
+    border-radius: 4px;
+    background: white;
+}
+.contact-container form button { justify-self: start; margin-top: 10px; }
+
+.page {
+    display: block;
+}
+.site-main {
+    width: 100%;
+}
+#blazor-error-ui {
+    color-scheme: light only;
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+    position: absolute;
+    right: 0.75rem;
+    top: 0.5rem;
+}
+
+.components-reconnect-first-attempt-visible,
+.components-reconnect-repeated-attempt-visible,
+.components-reconnect-failed-visible,
+.components-pause-visible,
+.components-resume-failed-visible,
+.components-rejoining-animation {
+    display: none;
+}
+
+#components-reconnect-modal.components-reconnect-show .components-reconnect-first-attempt-visible,
+#components-reconnect-modal.components-reconnect-show .components-rejoining-animation,
+#components-reconnect-modal.components-reconnect-paused .components-pause-visible,
+#components-reconnect-modal.components-reconnect-resume-failed .components-resume-failed-visible,
+#components-reconnect-modal.components-reconnect-retrying,
+#components-reconnect-modal.components-reconnect-retrying .components-reconnect-repeated-attempt-visible,
+#components-reconnect-modal.components-reconnect-retrying .components-rejoining-animation,
+#components-reconnect-modal.components-reconnect-failed,
+#components-reconnect-modal.components-reconnect-failed .components-reconnect-failed-visible {
+    display: block;
+}
+
+#components-reconnect-modal {
+    background-color: white;
+    width: 20rem;
+    margin: 20vh auto;
+    padding: 2rem;
+    border: 0;
+    border-radius: 0.5rem;
+    box-shadow: 0 3px 6px 2px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: display 0.5s allow-discrete, overlay 0.5s allow-discrete;
+    animation: components-reconnect-modal-fadeOutOpacity 0.5s both;
+}
+#components-reconnect-modal[open] {
+    animation: components-reconnect-modal-slideUp 1.5s cubic-bezier(.05, .89, .25, 1.02) 0.3s, components-reconnect-modal-fadeInOpacity 0.5s ease-in-out 0.3s;
+    animation-fill-mode: both;
+}
+
+#components-reconnect-modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.4);
+    animation: components-reconnect-modal-fadeInOpacity 0.5s ease-in-out;
+    opacity: 1;
+}
+
+@keyframes components-reconnect-modal-slideUp {
+    0% { transform: translateY(30px) scale(0.95); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes components-reconnect-modal-fadeInOpacity {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes components-reconnect-modal-fadeOutOpacity {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.components-reconnect-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+#components-reconnect-modal p {
+    margin: 0;
+    text-align: center;
+}
+
+#components-reconnect-modal button {
+    border: 0;
+    background-color: #6b9ed2;
+    color: white;
+    padding: 4px 24px;
+    border-radius: 4px;
+}
+
+#components-reconnect-modal button:hover { background-color: #3b6ea2; }
+#components-reconnect-modal button:active { background-color: #6b9ed2; }
+
+.components-rejoining-animation {
+    position: relative;
+    width: 80px;
+    height: 80px;
+}
+
+.components-rejoining-animation div {
+    position: absolute;
+    border: 3px solid #0087ff;
+    opacity: 1;
+    border-radius: 50%;
+    animation: components-rejoining-animation 1.5s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+.components-rejoining-animation div:nth-child(2) { animation-delay: -0.5s; }
+
+@keyframes components-rejoining-animation {
+    0%, 4.9% { top: 40px; left: 40px; width: 0; height: 0; opacity: 0; }
+    5% { top: 40px; left: 40px; width: 0; height: 0; opacity: 1; }
+    100% { top: 0; left: 0; width: 80px; height: 80px; opacity: 0; }
+}
+
+@media (max-width: 700px) {
+    .site-header { align-items: flex-start; flex-direction: column; gap: 12px; }
+    .hero { min-height: 440px; }
+    .island-grid, .culture-list { grid-template-columns: 1fr; }
+}

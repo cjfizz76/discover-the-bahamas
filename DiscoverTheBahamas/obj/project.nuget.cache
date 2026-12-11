@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "D2Cfqgyp4Ig=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\pride\\Downloads\\DiscoverTheBahamas\\DiscoverTheBahamas\\DiscoverTheBahamas.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\pride\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\11.0.1\\microsoft.aspnetcore.app.internal.assets.11.0.1.nupkg.sha512"
+  ],
+  "logs": []
+}

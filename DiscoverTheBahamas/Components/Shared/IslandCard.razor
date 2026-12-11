@@ -1,0 +1,15 @@
+<article class="island-card">
+    <img src="@Island.Image" alt="Scenic view of @Island.Name" loading="lazy" />
+    <div class="island-card-body">
+        <h3>@Island.Name</h3>
+        <p>@Island.Description</p>
+        <button type="button" @onclick="Explore">Choose this island</button>
+    </div>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public IslandDestination Island { get; set; } = default!;
+    [Parameter] public EventCallback<IslandDestination> OnExplore { get; set; }
+
+    private Task Explore() => OnExplore.InvokeAsync(Island);
+}
