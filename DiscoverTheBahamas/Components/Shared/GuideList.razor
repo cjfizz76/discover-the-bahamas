@@ -6,7 +6,7 @@
                 <h3>@entry.Heading</h3>
                 <p>@entry.Text</p>
             </div>
-            <img src="@entry.Image" alt="@entry.Alt" loading="lazy" />
+            <img src="@entry.Image" alt="@(entry.Alt ?? entry.Heading)" loading="lazy" />
         </li>
     }
 </ol>
