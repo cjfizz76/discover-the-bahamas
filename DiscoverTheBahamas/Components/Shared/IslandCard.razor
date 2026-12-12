@@ -1,15 +1,12 @@
-<article class="island-card">
+﻿<article class="island-card">
     <img src="@Island.Image" alt="Scenic view of @Island.Name" loading="lazy" />
     <div class="island-card-body">
         <h3>@Island.Name</h3>
         <p>@Island.Description</p>
-        <button type="button" @onclick="Explore">Learn More</button>
+        <a href="/island/@Uri.EscapeDataString(Island.Name)" class="button" aria-label="Click here to learn more about @Island.Name">Click here to learn more</a>
     </div>
 </article>
 
 @code {
     [Parameter, EditorRequired] public IslandDestination Island { get; set; } = default!;
-    [Parameter] public EventCallback<IslandDestination> OnExplore { get; set; }
-
-    private Task Explore() => OnExplore.InvokeAsync(Island);
 }

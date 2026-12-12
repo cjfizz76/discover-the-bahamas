@@ -1,0 +1,16 @@
+﻿<ol class="guide">
+    @foreach (var entry in Entries)
+    {
+        <li>
+            <div>
+                <h3>@entry.Heading</h3>
+                <p>@entry.Text</p>
+            </div>
+            <img src="@entry.Image" alt="@entry.Alt" loading="lazy" />
+        </li>
+    }
+</ol>
+
+@code {
+    [Parameter, EditorRequired] public GuideEntry[] Entries { get; set; } = [];
+}

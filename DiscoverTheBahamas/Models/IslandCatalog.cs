@@ -1,4 +1,4 @@
-namespace DiscoverTheBahamas.Models;
+﻿namespace DiscoverTheBahamas.Models;
 
 public static class IslandCatalog
 {
@@ -17,10 +17,10 @@ public static class IslandCatalog
         new("Acklins", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRY3CIDgvy7wSbUNzm26CnmSzmikP9cVw0FrdusUfCvH1WOBwIyGH_-cP4&s=10", "Experience a quiet, remote island with beautiful beaches and rich history."),
         new("Crooked Island", "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/72/92/c9/caption.jpg?w=900&h=500&s=1", "Discover a peaceful island with stunning beaches and a rich cultural heritage."),
         new("Ragged Island", "https://content.osgnetworks.tv/photopacks/ragged-island_498376/498385_raggedisland-10_hero_1200x800.webp", "Explore a remote island with beautiful beaches and a rich history."),
-        new("Inagua", "https://tempo.cdn.tambourine.com/windsong/media/cache/flamingos-in-the-water-surrounded-by-mangroves-5f9a0f17701a0-765x708.jpg", "Visit the southernmost island of the Bahamas, known for its wildlife and salt production."),
+        new("Inagua", "https://upload.wikimedia.org/wikipedia/commons/2/2c/NorthShoreGreatInagua.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original", "Visit the southernmost island of the Bahamas, known for its wildlife and salt production."),
         new("Abaco", "https://tempo.cdn.tambourine.com/windsong/media/cache/2-bmot-fishing-aerial-dji_0171-5f6bc77215809-765x708.jpg", "Enjoy the Abaco Islands, known for boating, fishing, and charming colonial towns."),
-        new("Berry Islands", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTj5-w9PaDh_FijGbr3fOYW7wRltQRbWKb20WHK_D55VQ&s=10", "Discover a group of islands with beautiful beaches, clear waters, and excellent fishing."),
-      
-        
+        new("Berry Islands", "https://www.myoutislands.com/cdn-cgi/image/width=790,quality=75/public_docs/business/active/The%20Osprey-1-md.jpg", "Discover a group of islands with beautiful beaches, clear waters, and excellent fishing."),
+        new("Mayaguana", "/images/mayaguana.jpg", "Experience a remote island with pristine beaches and a rich history."),
+        new("Rum Cay", "/images/rum-cay.jpg", "Explore a small island with beautiful beaches, clear waters, and a rich history.")
     ];
 }

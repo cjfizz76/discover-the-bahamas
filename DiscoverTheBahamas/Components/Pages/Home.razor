@@ -1,11 +1,34 @@
 ﻿@page "/"
 
-<PageTitle>Discover The Bahamas | Find Your Island</PageTitle>
-
+<PageTitle>Discover The Bahamas | Find your island</PageTitle>
 <section class="hero">
-	<div class="hero-content">
-		<h1>Welcome to The Bahamas</h1>
-		<p>Discover beautiful beaches, amazing islands, and rich culture.</p>
-		<a class="button" href="/islands">Explore our islands</a>
-	</div>
+    <div class="container">
+        <h1>Get Ready to Explore!</h1>
+        <p>A journey through the stunning islands of The Bahamas awaits you.</p>
+        <a class="button" href="/islands">Take me there →</a>
+    </div>
 </section>
+<div class="container">
+    <article class="split">
+        <img src="@Featured.Image" alt="Exuma" />
+        <div>
+            <span class="label">Featured destination</span>
+            <h2>@Featured.Name</h2>
+            <p>Catch a water taxi from George Town, share a bowl of conch salad on Stocking Island and watch the tide redraw the sandbanks.</p>
+            <a class="more" href="/island/@Featured.Name">Discover Exuma →</a>
+        </div>
+    </article>
+    <article class="split">
+        <img src="@CultureCatalog.All[0].Image" alt="Junkanoo" loading="lazy" />
+        <div>
+            <span class="label">Island life</span>
+            <h2>Bahamian culture</h2>
+            <p>Step inside a Junkanoo shack, listen for the rhythm of a handsaw and find out what’s cooking at the Fish Fry.</p>
+            <a class="more" href="/culture">Explore the culture →</a>
+        </div>
+    </article>
+</div>
+
+@code {
+    private static readonly IslandDestination Featured = IslandCatalog.All.Single(i => i.Name == "Exuma");
+}

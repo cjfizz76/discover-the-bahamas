@@ -1,28 +1,19 @@
-@page "/islands"
+﻿@page "/islands"
 
 <PageTitle>Explore the Islands | Discover The Bahamas</PageTitle>
 
 <section class="page-section">
     <div class="container">
         <h1>Explore the islands</h1>
-        <p>Choose an island to learn a little about it.</p>
-        @if (selectedIsland is not null)
-        {
-            <div class="selection-note" role="status">
-                You selected <strong>@selectedIsland.Name</strong>.
-            </div>
-        }
+        <p>Get a glimpse of the unique cultures, stunning landscapes, and vibrant marine life that make each island in the Bahamas an exciting destination for your next vacation.</p>
+
         <div class="island-grid">
             @foreach (var island in IslandCatalog.All)
             {
-                <IslandCard Island="island" OnExplore="SelectIsland" />
+                <IslandCard Island="island" />
             }
         </div>
     </div>
 </section>
 
-@code {
-    private IslandDestination? selectedIsland;
 
-    private void SelectIsland(IslandDestination island) => selectedIsland = island;
-}

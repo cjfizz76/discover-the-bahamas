@@ -1,0 +1,43 @@
+﻿@page "/culture/{Slug}"
+@using DiscoverTheBahamas.Components.Shared
+@using Microsoft.AspNetCore.Components.Web
+
+<PageTitle>@(Topic?.Title ?? "Topic not found") | Discover The Bahamas</PageTitle>
+<section class="container section">
+    <a href="/culture" class="more">← Culture Overview</a>
+    @if (Topic is null)
+    {
+        <h1>Topic not found</h1>
+    }
+    else
+    {
+        <div class="split intro">
+            <img src="@Topic.Image" class="@Topic.Slug" alt="@(Topic.ImageAlt ?? Topic.Title)" />
+            <div>
+                <span class="label">@Topic.Title</span>
+                <h1>@Topic.Headline</h1>
+                <p>@Topic.Summary</p>
+            </div>
+        </div>
+        <div class="reading">
+            @if (Topic.SectionTitle is not null)
+            {
+                <h2>@Topic.SectionTitle</h2>
+            }
+            <GuideList Entries="Topic.Entries" />
+            @if (Topic.SecondEntries is { Length: > 0 })
+            {
+                <h2>@Topic.SecondTitle</h2>
+                <GuideList Entries="Topic.SecondEntries" />
+            }
+        </div>
+    }
+</section>
+
+@code {
+    [Parameter] public string Slug { get; set; } = "";
+    private CultureTopic? Topic { get; set; }
+
+    protected override void OnParametersSet() => Topic = CultureCatalog.All.FirstOrDefault(t =>
+        t.Slug.Equals(Slug, StringComparison.OrdinalIgnoreCase));
+}

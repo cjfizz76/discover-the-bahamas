@@ -1,42 +1,71 @@
-@page "/contact"
+﻿@page "/contact"
 
 <PageTitle>Contact Us | Discover The Bahamas</PageTitle>
 
-<section class="page-section">
-    <div class="container contact-container">
-        <h1>Contact us</h1>
-        <p>Send us a message about your trip to The Bahamas.</p>
-        @if (submitted)
+<section class="container section contact-container">
+    <h1>Contact us</h1>
+    <p>Have a question about your trip to The Bahamas?</p>
+    <form @oninput="ClearFeedback" @onsubmit="SubmitForm" @onsubmit:preventDefault>
+        <label for="first-name">First name</label>
+        <input id="first-name" autocomplete="given-name" @bind="firstName" maxlength="60" required />
+
+        <label for="last-name">Last name</label>
+        <input id="last-name" autocomplete="family-name" @bind="lastName" maxlength="60" required />
+
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="email" @bind="email" maxlength="254" required />
+
+        <label for="destination">Which island interests you?</label>
+        <select id="destination" @bind="destination">
+            <option value="">Still deciding</option>
+            @foreach (var island in Destinations)
+            {
+                <option value="@island.Name">@island.Name</option>
+            }
+        </select>
+
+        <label for="message">Share Your Thoughts</label>
+        <textarea id="message" @bind="message" @bind:event="oninput" rows="5" required
+                  minlength="10" maxlength="1000" aria-describedby="count"></textarea>
+        <small id="count">@message.Length / 1000 characters</small>
+        @if (error.Length > 0)
         {
-            <p class="selection-note" role="status">Thanks, @firstName. Your message has been received.</p>
+            <span role="alert">@error</span>
         }
-        <form @onsubmit="SubmitForm" @onsubmit:preventDefault="true">
-            <label for="first-name">First name</label>
-            <input id="first-name" @bind="firstName" required />
-
-            <label for="last-name">Last name</label>
-            <input id="last-name" @bind="lastName" required />
-
-            <label for="email">Email</label>
-            <input id="email" type="email" @bind="email" required />
-
-            <label for="message">Message</label>
-            <textarea id="message" @bind="message" rows="5" required></textarea>
-
+        <div class="contact-actions">
             <button type="submit">Submit</button>
-        </form>
-    </div>
+            <span role="status">@confirmation</span>
+        </div>
+    </form>
 </section>
 
 @code {
-    private string firstName = string.Empty;
-    private string lastName = string.Empty;
-    private string email = string.Empty;
-    private string message = string.Empty;
-    private bool submitted;
+    private static readonly IslandDestination[] Destinations = IslandCatalog.All.OrderBy(i => i.Name).ToArray();
+    private string firstName = "", lastName = "", email = "", destination = "", message = "", error = "";
+    private string confirmation = "";
+
+    [SupplyParameterFromQuery(Name = "island")]
+    public string? Island { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        destination = Destinations.FirstOrDefault(item =>
+            item.Name.Equals(Island, StringComparison.OrdinalIgnoreCase))?.Name ?? "";
+    }
 
     private void SubmitForm()
     {
-        submitted = true;
+        ClearFeedback();
+        if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName))
+            error = "Enter your first and last name.";
+        else if (message.Trim().Length < 10)
+            error = "Please enter a message of at least 10 characters.";
+        else
+            confirmation = $"Thanks, {firstName.Trim()}!";
+    }
+
+    private void ClearFeedback()
+    {
+        confirmation = error = "";
     }
 }

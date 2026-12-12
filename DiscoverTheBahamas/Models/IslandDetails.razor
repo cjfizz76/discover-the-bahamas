@@ -1,0 +1,36 @@
+﻿@page "/island/{Name}"
+@using DiscoverTheBahamas.Components.Shared
+@using Microsoft.AspNetCore.Components.Web
+
+<PageTitle>@(Island?.Name ?? "Island not found") | Discover The Bahamas</PageTitle>
+<section class="container section">
+    <a class="more" href="/islands">← All islands</a>
+    @if (Island is null)
+    {
+        <h1>Island not found</h1>
+    }
+    else
+    {
+        var guide = IslandGuide.ByName[Island.Name];
+        <div class="split intro">
+            <img src="@Island.Image" alt="@Island.Name" />
+            <div>
+                <h1>@Island.Name</h1>
+                <p>@guide.Introduction</p>
+            </div>
+        </div>
+        <div class="reading">
+            <h2>Local Attractions You Dont Want to Miss!</h2>
+            <GuideList Entries="guide.Attractions" />
+            <a class="button" href="/contact?island=@Uri.EscapeDataString(Island.Name)">Plan your visit to @Island.Name →</a>
+        </div>
+    }
+</section>
+
+@code {
+    [Parameter] public string Name { get; set; } = "";
+    private IslandDestination? Island { get; set; }
+
+    protected override void OnParametersSet() => Island = IslandCatalog.All.FirstOrDefault(i =>
+        i.Name.Equals(Name, StringComparison.OrdinalIgnoreCase));
+}
